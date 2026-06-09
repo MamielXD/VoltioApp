@@ -1,20 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
+import TariffBar from '../components/inicio/TariffBar.astro';
 
 // Datos hardcodeados por ahora — en el siguiente paso vienen de lib/store.ts
-const consumoEstimado = 81.4;   // kWh
-const costoEstimado   = 24600;  // COP
-const diasRestantes   = 12;
-const limiteSubsidio  = 130;    // kWh
-
-const pct = Math.min((consumoEstimado / limiteSubsidio) * 100, 100);
-const pctStr = pct.toFixed(1);
 
 const topConsumidores = [
   { nombre: 'Ducha eléctrica', kwh: 52.5 },
   { nombre: 'Nevera',          kwh: 49.2 },
   { nombre: 'TV + luces',      kwh: 26.8 },
 ];
+
+const consumoEstimado = topConsumidores.reduce((acc, curr) => acc + curr.kwh, 0);   // kWh
+const limiteSubsidio  = 130;    // kWh
+const tarifaSubsidio  = 495.33; // $/kWh
+const tarifaPlena     = 819.66; // $/kWh
+const consumoSubsidiado = Math.min(consumoEstimado, limiteSubsidio);
+const consumoNormal = Math.max(0, consumoEstimado - limiteSubsidio);
+const costoEstimado = consumoSubsidiado * tarifaSubsidio + consumoNormal * tarifaPlena;
+const diasRestantes   = 12;
+
+const pct = Math.min((consumoEstimado / limiteSubsidio) * 100, 100);
+const pctStr = pct.toFixed(1);
+
 ---
 
 <Base active="inicio" title="voltio_">
@@ -55,42 +62,7 @@ const topConsumidores = [
     <div class="flex flex-col gap-8">
 
       <!-- Barra tarifaria -->
-      <section>
-        <p class="v-label mb-3">Tarifa y límite subsidiado</p>
-
-        <div class="flex justify-between items-baseline mb-2">
-          <span class="v-meta">Consumo actual</span>
-          <span class="v-meta">{consumoEstimado} / {limiteSubsidio} kWh</span>
-        </div>
-
-        <div class="v-tariff-track">
-          <div
-            class:list={[
-              "v-tariff-fill",
-              { "v-tariff-fill--near": pct >= 80 && pct < 100 },
-              { "v-tariff-fill--over": pct >= 100 },
-            ]}
-            style={`width: ${pctStr}%`}
-          ></div>
-        </div>
-
-        <div class="flex justify-between mt-2">
-          <span class="v-caption">0 kWh</span>
-          <span class="v-caption">Tramo subsidiado</span>
-          <span class="v-caption">{limiteSubsidio} kWh</span>
-        </div>
-
-        {pct >= 80 && pct < 100 && (
-          <p class="v-tariff-warn mt-3">
-            Al ritmo actual superarás los {limiteSubsidio} kWh — el exceso se factura a $740/kWh.
-          </p>
-        )}
-        {pct >= 100 && (
-          <p class="v-tariff-warn v-tariff-warn--critical mt-3">
-            Ya superaste el tramo subsidiado — el exceso se factura a $740/kWh.
-          </p>
-        )}
-      </section>
+      <TariffBar consumoEstimado={consumoEstimado.toString()} limiteSubsidio={limiteSubsidio.toString()} tarifaPlena={tarifaPlena.toString()} />
 
       <!-- Historial placeholder -->
       <section>

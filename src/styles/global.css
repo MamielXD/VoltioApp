@@ -97,14 +97,14 @@
     --c-text-2: var(--color-gray-700);
     --c-text-3: var(--color-gray-500);
 
-    /* ── Tarifas eléctricas (Codensa, Bogotá, enero 2026) ──────────────────
+    /* ── Tarifas eléctricas (Enel, Bogotá, enero 2026) ──────────────────
         Editables por el usuario en /ajustes. Se persisten en localStorage
      y se re-inyectan en :root vía JS al cargar la app.                    */
-    --tarifa-subsidiada: 388.91;
+    --tarifa-subsidiada: 495.33;
     /* $/kWh — estrato 2, primeros 130 kWh  */
-    --tarifa-plena: 740.25;
+    --tarifa-plena: 819.66;
     /* $/kWh — por encima del subsidio       */
-    --tarifa-cargo-fijo: 10314;
+    --tarifa-cargo-fijo: 37504;
     /* $/mes — cargo fijo de facturación     */
     --consumo-subsidio: 130;
     /* kWh   — límite del tramo subsidiado   */
@@ -124,7 +124,7 @@
     --sidebar-w: 220px;
 
     /* Transición global */
-    --t: 120ms ease-out;
+    --t: 200ms ease-out;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -172,10 +172,10 @@ input[type="number"] {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   4. COMPONENT CLASSES
-   Se usan junto con utilidades de Tailwind cuando hace falta.
-   Regla: Tailwind para layout (flex, grid, gap, padding, margin).
-          .clases para componentes con estado o comportamiento complejo.
+    4. COMPONENT CLASSES
+        Se usan junto con utilidades de Tailwind cuando hace falta.
+        Regla: Tailwind para layout (flex, grid, gap, padding, margin).
+        .clases para componentes con estado o comportamiento complejo.
 ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ─── Tipografía utilitaria ───────────────────────────────────────────────── */
@@ -206,6 +206,7 @@ input[type="number"] {
     border-radius: var(--radius-lg);
     padding: 1rem;
     transition: all var(--t);
+    margin-top: 0.5rem;
 }
 
 .v-card:hover {

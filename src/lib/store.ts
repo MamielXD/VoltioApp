@@ -1,5 +1,6 @@
 import type { ConfigTarifa, Dispositivo, RegistroMes } from './tipos';
 
+
 const KEYS = {
   dispositivos: 'voltio:dispositivos',
   historial: 'voltio:historial',
@@ -19,7 +20,7 @@ const defaultDispositivos: Dispositivo[] = [
     nombre: 'Nevera',
     categoria: 'cocina',
     wattsActivo: 120,
-    horasDia: 24,
+    horasDia: 12,
     diasMes: 30,
     activo: true,
   },

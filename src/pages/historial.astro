@@ -2,11 +2,21 @@
 import Base from '../layouts/Base.astro';
 
 const registros = [
-  { mes: 'Mayo 2026', estimado: '136 kWh', real: '208 kWh', diff: '+%' },
-  { mes: 'Abril 2026', estimado: '136 kWh', real: '180 kWh', diff: '+%' },
-  { mes: 'Marzo 2026', estimado: '136 kWh', real: '126 kWh', diff: '-8%' }
-
+  { mes: 'Mayo 2026', estimado: '136 kWh', real: '208 kWh', diff: '' },
+  { mes: 'Abril 2026', estimado: '136 kWh', real: '180 kWh', diff: '' },
+  { mes: 'Marzo 2026', estimado: '136 kWh', real: '126 kWh', diff: '' },
+  { mes: 'Febrero 2026', estimado: '136 kWh', real: '146 kWh', diff: '' },
+  { mes: 'Enero 2026', estimado: '136 kWh', real: '120 kWh', diff: '' }
 ];
+
+//calculamos la diferencia de cada registro y lo agregamos al array registros
+registros.forEach((r) => {
+  const estimado = parseFloat(r.estimado);
+  const real = parseFloat(r.real);
+  r.diff = ((real - estimado) / estimado) * 100;
+});
+
+const promedio = registros.reduce((acc, r) => acc + parseFloat(r.diff), 0) / registros.length;
 ---
 
 <Base active="historial" title="Historial — Voltio">
@@ -33,7 +43,7 @@ const registros = [
                 <td class="v-caption">{r.mes}</td>
                 <td class="v-caption">{r.estimado}</td>
                 <td class="v-caption">{r.real}</td>
-                <td class="v-caption">{r.diff}</td>
+                <td class="v-caption">{r.diff.toFixed(2)}%</td>
               </tr>
             ))}
           </tbody>
@@ -48,13 +58,16 @@ const registros = [
     <aside class="lg:sticky lg:top-20 space-y-3">
       <div class="v-card">
         <p class="v-meta">Desv. promedio</p>
-        <p class="v-metric__value">1.6%</p>
-        <p class="v-caption">Muy acertado</p>
+        <p class="v-metric__value">{promedio.toFixed(2)}%</p>
+        {promedio < 2 && <p class="v-caption">Muy acertado</p>}
+        {promedio >= 2 && promedio < 5 && <p class="v-caption">Aceptable</p>}
+        {promedio >= 5 && promedio < 10 && <p class="v-caption">Poco acertado</p>}
+        {promedio >= 10 && <p class="v-caption">Muy poco acertado</p>}
       </div>
 
       <div class="v-card">
         <p class="v-meta">Datos</p>
-        <p class="v-metric__value">2</p>
+        <p class="v-metric__value">{registros.length}</p>
         <p class="v-caption">meses registrados</p>
       </div>
     </aside>
