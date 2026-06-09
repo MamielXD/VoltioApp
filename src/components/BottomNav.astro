@@ -1,0 +1,59 @@
+---
+const { active } = Astro.props as { active: string };
+---
+
+<nav class="v-bottom-nav">
+  <a
+    href="/"
+    class:list={["v-bottom-nav__item", { "v-bottom-nav__item--active": active === "inicio" }]}
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2 6.5L8 2l6 4.5V14H10v-3.5H6V14H2V6.5z" stroke="currentColor" stroke-width="0.75" fill="none"/>
+    </svg>
+    inicio
+  </a>
+
+  <a
+    href="/dispositivos"
+    class:list={["v-bottom-nav__item", { "v-bottom-nav__item--active": active === "dispositivos" }]}
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="2" y="4" width="12" height="8" rx="1" stroke="currentColor" stroke-width="0.75"/>
+      <path d="M5 4V3M8 4V3M11 4V3" stroke="currentColor" stroke-width="0.75" stroke-linecap="round"/>
+    </svg>
+    dispositivos
+  </a>
+
+  <a
+    href="/computador"
+    class:list={["v-bottom-nav__item", { "v-bottom-nav__item--active": active === "computador" }]}
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="1" y="3" width="14" height="9" rx="1" stroke="currentColor" stroke-width="0.75"/>
+      <path d="M5 15h6M8 12v3" stroke="currentColor" stroke-width="0.75" stroke-linecap="round"/>
+    </svg>
+    pc
+  </a>
+
+  <a
+    href="/historial"
+    class:list={["v-bottom-nav__item", { "v-bottom-nav__item--active": active === "historial" }]}
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2 13V6l3-3h6l3 3v7H2z" stroke="currentColor" stroke-width="0.75"/>
+      <path d="M5 10h6M5 12h4" stroke="currentColor" stroke-width="0.75" stroke-linecap="round"/>
+    </svg>
+    historial
+  </a>
+
+  <a
+    href="/ajustes"
+    class:list={["v-bottom-nav__item", { "v-bottom-nav__item--active": active === "ajustes" }]}
+  >
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="0.75"/>
+      <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="0.75" stroke-linecap="round"/>
+    </svg>
+    ajustes
+  </a>
+</nav>

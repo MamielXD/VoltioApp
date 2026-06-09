@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PcCalculator from '../components/PcCalculator.astro';
+---
+
+<Base active="computador" title="Calculadora PC — Voltio">
+  <div class="mb-4">
+    <h1 class="v-label">Calculadora de PC</h1>
+    <p class="v-caption">Estima el consumo según tus componentes</p>
+  </div>
+
+  <div class="v-card">
+    <PcCalculator />
+  </div>
+</Base>

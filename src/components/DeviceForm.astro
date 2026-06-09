@@ -1,0 +1,26 @@
+---
+const { mode } = Astro.props as { mode: 'add' | 'edit' };
+---
+
+<form class="space-y-4 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+  <h2 class="text-lg font-semibold">{mode === 'edit' ? 'Editar dispositivo' : 'Agregar dispositivo'}</h2>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="space-y-2">
+      <span class="v-label">Nombre</span>
+      <input type="text" class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3" />
+    </label>
+    <label class="space-y-2">
+      <span class="v-label">Categoría</span>
+      <input type="text" class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3" />
+    </label>
+    <label class="space-y-2">
+      <span class="v-label">Watts activo</span>
+      <input type="number" class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3" />
+    </label>
+    <label class="space-y-2">
+      <span class="v-label">Horas/día</span>
+      <input type="number" class="w-full rounded-xl border border-gray-200 bg-gray-50 p-3" />
+    </label>
+  </div>
+  <button class="inline-flex rounded-full bg-gray-900 px-4 py-3 text-sm font-semibold text-white">Guardar</button>
+</form>

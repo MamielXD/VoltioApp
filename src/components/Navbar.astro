@@ -1,0 +1,18 @@
+---
+const { active = 'inicio' } = Astro.props as { active?: string };
+---
+
+<header class="v-navbar">
+  <div class="v-navbar__brand">
+    <span>voltio_</span>
+    <span class="v-meta">Consumo eléctrico</span>
+  </div>
+
+  <nav class="hidden md:flex gap-3">
+    <a href="/" class:list={['v-btn v-btn--ghost v-btn--sm', { 'v-btn--primary': active === 'inicio' }]}>Inicio</a>
+    <a href="/dispositivos" class:list={['v-btn v-btn--ghost v-btn--sm', { 'v-btn--primary': active === 'dispositivos' }]}>Dispositivos</a>
+    <a href="/computador" class:list={['v-btn v-btn--ghost v-btn--sm', { 'v-btn--primary': active === 'computador' }]}>Computador</a>
+    <a href="/historial" class:list={['v-btn v-btn--ghost v-btn--sm', { 'v-btn--primary': active === 'historial' }]}>Historial</a>
+    <a href="/ajustes" class:list={['v-btn v-btn--ghost v-btn--sm', { 'v-btn--primary': active === 'ajustes' }]}>Ajustes</a>
+  </nav>
+</header>

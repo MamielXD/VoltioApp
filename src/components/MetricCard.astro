@@ -1,0 +1,15 @@
+---
+const { title, value, subtitle } = Astro.props as {
+  title: string;
+  value: string;
+  subtitle: string;
+};
+---
+
+<article class="v-card">
+  <p class="v-label mb-2">{title}</p>
+  <div class="v-metric">
+    <p class="v-metric__value" style="font-weight:300">{value}</p>
+    <p class="v-metric__unit">{subtitle}</p>
+  </div>
+</article>

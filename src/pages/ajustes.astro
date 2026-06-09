@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base active="ajustes" title="Ajustes — Voltio">
+  <div>
+    <h1 class="v-label">Ajustes</h1>
+    <p class="v-caption">Actualiza tarifas y parámetros de cálculo</p>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <div class="v-card">
+      <h2 class="v-meta">Tarifas (Codensa)</h2>
+      <div class="space-y-3 mt-2">
+        <label class="block">
+          <span class="v-label">Tarifa subsidiada ($/kWh)</span>
+          <input class="v-input mt-1 w-full" type="number" value="388.91" />
+        </label>
+        <label class="block">
+          <span class="v-label">Tarifa plena ($/kWh)</span>
+          <input class="v-input mt-1 w-full" type="number" value="740.25" />
+        </label>
+      </div>
+    </div>
+
+    <div class="v-card">
+      <h2 class="v-meta">Límites y cargos</h2>
+      <div class="space-y-3 mt-2">
+        <label class="block">
+          <span class="v-label">Cargo fijo ($/mes)</span>
+          <input class="v-input mt-1 w-full" type="number" value="10314" />
+        </label>
+        <label class="block">
+          <span class="v-label">Consumo subsidiado (kWh)</span>
+          <input class="v-input mt-1 w-full" type="number" value="130" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="v-card">
+    <p class="v-caption">Los valores se actualizan cada mes según CREG. Revisa tu factura de Codensa para confirmar.</p>
+  </div>
+</Base>
