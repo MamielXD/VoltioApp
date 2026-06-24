@@ -1,4 +1,4 @@
-const TariffBar = ({ consumoEstimado, limiteSubsidio, tarifaPlena }) => {
+const TariffBar = ({ consumoEstimado, limiteSubsidio, tarifaPlena, diasFacturados, diasRestantes }) => {
   const pct = Math.min((consumoEstimado / limiteSubsidio) * 100, 100);
   const pctStr = pct.toFixed(1);
 
@@ -7,7 +7,7 @@ const TariffBar = ({ consumoEstimado, limiteSubsidio, tarifaPlena }) => {
     <p className="v-label mb-3">Tarifa y límite subsidiado</p>
   
     <div className="flex justify-between items-baseline mb-2">
-      <span className="v-meta">Consumo actual</span>
+      <span className="v-meta">Consumo actual: {diasFacturados - diasRestantes} días</span>
       <span className="v-meta">{consumoEstimado} / {limiteSubsidio} kWh</span>
     </div>
   

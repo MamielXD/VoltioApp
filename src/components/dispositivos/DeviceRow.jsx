@@ -9,7 +9,7 @@ export default function DeviceRow({ index, name, category, watts, hours, kwhMes 
             <div className="flex flex-col">
                 <p className="v-device-row__name">{name}</p>
                 <p className="v-device-row__meta">{category} · {watts.toFixed(0)}W · {hours}h/día</p>
-                <button onClick={removeDevice} className="v-btn v-btn--ghost v-btn--sm">Borrar</button>
+                <button onClick={removeDevice} className="v-device-row__meta v-btn--ghost v-btn--sm">Borrar</button>
             </div>
             <div className="text-right">
                 <p className="v-device-row__kwh">{kwhMes.toFixed(2)}</p>

@@ -297,6 +297,7 @@ input[type="number"] {
     transition: all var(--t);
     white-space: nowrap;
     user-select: none;
+    margin-bottom: 0.5rem;
 }
 
 .v-btn:hover {

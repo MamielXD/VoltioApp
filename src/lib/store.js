@@ -10,17 +10,18 @@ export const useVoltioStore = create(
                 { nombre: 'Ducha eléctrica', categoria: 'Baño', watts: 3600, horas: 0.5 },
                 { nombre: 'Nevera', categoria: 'Cocina', watts: 110, horas: 12 },
                 { nombre: 'Bombillo Sala', categoria: 'Sala', watts: 35, horas: 7 },
-                { nombre: 'Televisor', categoria: 'Sala', watts: 45, horas: 6 },
+                { nombre: 'Television', categoria: 'Sala', watts: 45, horas: 6 },
             ],
             limiteSubsidio: 130,
             tarifaSubsidio: 507.331,
             tarifaPlena: 875.8926,
+            cargoFijo: 37504,
             diasFacturados: 31,
-            proximaLectura: new Date(2026, 6, 18), // 18 de julio de 2026
+            proximaLectura: '2026-07-18', // 18 de julio de 2026
             //Acciones
 
-            setTarifas: (subsidio, plena, limite) =>
-                set({ tarifaSubsidio: subsidio, tarifaPlena: plena, limiteSubsidio: limite }),
+            setTarifas: (subsidio, plena, limite, fijo) =>
+                set({ tarifaSubsidio: subsidio, tarifaPlena: plena, limiteSubsidio: limite, cargoFijo: fijo }),
 
             addDispositivo: (nombre, categoria, watts, horas) =>
                 set((state) => ({

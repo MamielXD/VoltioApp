@@ -9,21 +9,22 @@ export default function Inicio() {
     const limiteSubsidio = useVoltioStore((state) => state.limiteSubsidio);   // kWh
     const tarifaSubsidio = useVoltioStore((state) => state.tarifaSubsidio);   // $/kWh
     const tarifaPlena = useVoltioStore((state) => state.tarifaPlena);   // $/kWh
-    const diasRestantes = Math.ceil((useVoltioStore((state) => state.proximaLectura) - new Date()) / (1000 * 60 * 60 * 24));
+    const proximaLectura = new Date(useVoltioStore((state => state.proximaLectura)))
+    const diasRestantes = (Math.ceil(proximaLectura - new Date()) / (1000 * 60 * 60 * 24)).toFixed(0);
+    const cargoFijo = useVoltioStore((state) => state.cargoFijo)
     const diasFacturados = useVoltioStore((state) => state.diasFacturados);
     //Calculos
-    const consumoEstimado = dispositivos.reduce((acc, curr) => acc + (curr.watts * curr.horas / 1000 * diasFacturados), 0);
-    const consumoSubsidiado = Math.min(consumoEstimado, limiteSubsidio);
-    const consumoNormal = Math.max(0, consumoEstimado - limiteSubsidio);
+    const consumoEstimadoHoy = dispositivos.reduce((acc, curr) => acc + (curr.watts * curr.horas / 1000 * (diasFacturados - diasRestantes)), 0);
+    const consumoSubsidiado = Math.min(consumoEstimadoHoy, limiteSubsidio);
+    const consumoNormal = Math.max(0, consumoEstimadoHoy - limiteSubsidio);
     const costoEstimado = consumoSubsidiado * tarifaSubsidio + consumoNormal * tarifaPlena;
 
-    const pct = Math.min((consumoEstimado / limiteSubsidio) * 100, 100);
-    const pctStr = pct.toFixed(1);
     return (
         <div>
             <StatsIndex
-                consumoEstimado={consumoEstimado}
+                consumoEstimado={consumoEstimadoHoy}
                 costoEstimado={costoEstimado}
+                cargoFijo={cargoFijo}
                 diasRestantes={diasRestantes}
                 client:load
             />
@@ -35,9 +36,11 @@ export default function Inicio() {
 
                     {/* Barra tarifaria */}
                     <TariffBar
-                        consumoEstimado={consumoEstimado}
+                        consumoEstimado={consumoEstimadoHoy}
                         limiteSubsidio={limiteSubsidio}
                         tarifaPlena={tarifaPlena}
+                        diasFacturados={diasFacturados}
+                        diasRestantes={diasRestantes}
                         client:load
                     />
 

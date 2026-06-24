@@ -4,7 +4,12 @@ import { useVoltioStore } from '../../lib/store.js'
 
 export default function Dispositivos() {
     const devices = useVoltioStore((state) => state.dispositivos)
+    const limiteSubsidio = useVoltioStore((state) => state.limiteSubsidio)
+    const tarifaSubsidio = useVoltioStore((state) => state.tarifaSubsidio)
     const diasFacturados = useVoltioStore((state) => state.diasFacturados)
+    const totalConsumo = devices.reduce((acc, curr) => acc + (curr.watts * curr.horas / 1000 * diasFacturados), 0);
+    const tarifaPlena = useVoltioStore((state) => state.tarifaPlena);
+    const totalCosto = totalConsumo > limiteSubsidio ? totalConsumo * tarifaPlena : totalConsumo * tarifaSubsidio;
 
     const addDevice = () => {
         const nombre = prompt("Ingrese el nombre del dispositivo:");
@@ -41,19 +46,19 @@ export default function Dispositivos() {
                 <aside className="space-y-3 lg:sticky lg:top-20">
                     <div className="v-card">
                         <p className="v-meta">Total consumo</p>
-                        <p className="v-metric__value">104.4 kWh</p>
+                        <p className="v-metric__value">{totalConsumo.toFixed(2)} kWh</p>
                         <p className="v-caption">Proyectado del mes</p>
                     </div>
 
                     <div className="v-card">
                         <p className="v-meta">Costo mes</p>
-                        <p className="v-metric__value">$39.244</p>
+                        <p className="v-metric__value">${totalCosto.toLocaleString('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}</p>
                         <p className="v-caption">Con tarifa vigente</p>
                     </div>
 
                     <div className="v-card">
                         <p className="v-meta">Dispositivos</p>
-                        <p className="v-metric__value">3</p>
+                        <p className="v-metric__value">{devices.length}</p>
                         <p className="v-caption">Activos</p>
                     </div>
                 </aside>
