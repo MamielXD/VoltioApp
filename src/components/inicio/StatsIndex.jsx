@@ -11,7 +11,7 @@ export default function StatsIndex({
             <div className="v-card v-metric">
                 <span className="v-metric__label">Consumo estimado</span>
                 <span className="v-metric__value">
-                    {consumoEstimado}
+                    {consumoEstimado.toFixed(2)}
                     <span className="v-metric__unit">kWh</span>
                 </span>
                 <span className="v-caption">Mes actual proyectado</span>
@@ -20,7 +20,7 @@ export default function StatsIndex({
             <div className="v-card v-metric">
                 <span className="v-metric__label">Costo estimado</span>
                 <span className="v-metric__value">
-                    ${costoEstimado.toLocaleString("es-CO")}
+                    ${costoEstimado.toLocaleString("es-CO", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
                 </span>
                 <span className="v-caption">Con tarifa vigente</span>
             </div>

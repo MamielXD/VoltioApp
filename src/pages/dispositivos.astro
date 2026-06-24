@@ -1,52 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import DeviceRow from '../components/DeviceRow.astro';
-
-const dispositivos = [
-  { id: '1', nombre: 'Nevera', categoria: 'Cocina', watts: '120W', horas: '24h', kwh: '86.4' },
-  { id: '2', nombre: 'TV', categoria: 'Entretenimiento', watts: '80W', horas: '5h', kwh: '12.0' },
-  { id: '3', nombre: 'Bombillos (x4)', categoria: 'Iluminación', watts: '40W', horas: '5h', kwh: '6.0' },
-];
+import Devices from '../components/dispositivos/Dispositivos.jsx';
 ---
 
-<Base active="dispositivos" title="Dispositivos — Voltio">
-  <div class="flex items-center justify-between mb-4">
-    <div>
-      <h1 class="v-label">Dispositivos</h1>
-      <p class="v-caption">Gestiona los aparatos del hogar</p>
-    </div>
-    <button class="v-btn v-btn--primary">+ Agregar dispositivo</button>
-  </div>
-
-  <div class="grid gap-8 lg:grid-cols-[1fr_260px]">
-    <div class="space-y-3">
-      <div class="v-card">
-        <div class="space-y-2">
-          {dispositivos.map((d) => (
-            <DeviceRow id={d.id} nombre={d.nombre} categoria={d.categoria} watts={d.watts} horas={d.horas} kwh={d.kwh} />
-          ))}
-        </div>
-      </div>
-    </div>
-
-    <aside class="space-y-3 lg:sticky lg:top-20">
-      <div class="v-card">
-        <p class="v-meta">Total consumo</p>
-        <p class="v-metric__value">104.4 kWh</p>
-        <p class="v-caption">Proyectado del mes</p>
-      </div>
-
-      <div class="v-card">
-        <p class="v-meta">Costo mes</p>
-        <p class="v-metric__value">$39.244</p>
-        <p class="v-caption">Con tarifa vigente</p>
-      </div>
-
-      <div class="v-card">
-        <p class="v-meta">Dispositivos</p>
-        <p class="v-metric__value">3</p>
-        <p class="v-caption">Activos</p>
-      </div>
-    </aside>
-  </div>
+<Base active="dispositivos" title="Dispositivos — voltio_">
+  <Devices client:load />
 </Base>
